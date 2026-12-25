@@ -14,7 +14,7 @@ include:
     shield: myfish_right
     artifact-name: myfish_right_log
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_ANALOG_INPUT_LOG_LEVEL_DBG=y -DCONFIG_THREAD_ANALYZER=y -DCONFIG_THREAD_ANALYZER_AUTO=y -DCONFIG_THREAD_ANALYZER_AUTO_INTERVAL=20 -DCONFIG_THREAD_NAME=y
+    cmake-args: -DCONFIG_LOW_POWER_ANALOG_INPUT_LOG_LEVEL_DBG=y -DCONFIG_THREAD_ANALYZER=y -DCONFIG_THREAD_ANALYZER_AUTO=y -DCONFIG_THREAD_ANALYZER_AUTO_INTERVAL=20 -DCONFIG_THREAD_NAME=y
   # deep sleep after 30 s (battery only), to test waking up by key
   - board: xiao_ble//zmk
     shield: myfish_right
@@ -33,7 +33,7 @@ include:
     shield: myfish_test myfish_stick
     artifact-name: myfish_stick_measure
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_ANALOG_INPUT_MEASURE=y
+    cmake-args: -DCONFIG_LOW_POWER_ANALOG_INPUT_MEASURE=y
   # stick connected: stick = mouse (open inputs would move the cursor)
   - board: xiao_ble//zmk
     shield: myfish_test myfish_stick

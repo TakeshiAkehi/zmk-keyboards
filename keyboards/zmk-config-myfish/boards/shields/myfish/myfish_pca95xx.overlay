@@ -1,5 +1,5 @@
 /* Add-on for myfish_right: the former key scan, Zephyr's nxp,pca95xx with ZMK's
- * zmk,kscan-gpio-direct.  Fallback until zmk,kscan-tca9555 has proven itself. */
+ * zmk,kscan-gpio-direct.  Fallback until zmk-unofficial,kscan-tca9555 has proven itself. */
 /delete-node/ &kscan0;
 
 / {

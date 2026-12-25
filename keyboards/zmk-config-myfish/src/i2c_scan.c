@@ -266,7 +266,7 @@ static void scan_thread(void *a, void *b, void *c) {
         LOG_INF("--- VDDH mode=%d REGOUT0=0x%x", (int)NRF_POWER->MAINREGSTATUS,
                 NRF_UICR->REGOUT0);
         /* the stick driver owns the ADC and D1-D3 when it is enabled */
-        if (!IS_ENABLED(CONFIG_ANALOG_INPUT)) {
+        if (!IS_ENABLED(CONFIG_LOW_POWER_ANALOG_INPUT)) {
             check_pins();
             log_leak();
         }

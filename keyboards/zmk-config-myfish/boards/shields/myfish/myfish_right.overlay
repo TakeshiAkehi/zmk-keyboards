@@ -41,7 +41,7 @@
     clock-frequency = <I2C_BITRATE_FAST>;
 
     kscan0: kscan@20 {
-        compatible = "zmk,kscan-tca9555";
+        compatible = "zmk-unofficial,kscan-tca9555";
         reg = <0x20>;
         interrupt-gpios = <&xiao_d 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
         wakeup-source;

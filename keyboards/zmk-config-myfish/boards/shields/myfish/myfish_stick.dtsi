@@ -11,7 +11,7 @@
 
 / {
     stick: analog_input_0 {
-        compatible = "zmk,analog-input";
+        compatible = "zmk-unofficial,low-power-analog-input";
         power-gpios = <&xiao_d 3 GPIO_ACTIVE_HIGH>;
         power-on-delay-us = <200>;
 
