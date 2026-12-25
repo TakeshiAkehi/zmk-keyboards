@@ -1,7 +1,7 @@
 # myfish right hand (PCB v3), standalone keyboard (no split).
 # Always build with the stick driver and the key scan driver:
 #   ./build.sh keyboards/zmk-config-myfish/build.yaml -p \
-#     --extra "$PWD/zmk_modules/zmk-analog-input-driver" --extra "$PWD/zmk_modules/zmk-kscan-tca9555"
+#     --extra "$PWD/zmk_modules/zmk-low-power-analog-input" --extra "$PWD/zmk_modules/zmk-kscan-tca9555"
 ---
 include:
   - board: xiao_ble//zmk
