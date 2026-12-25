@@ -1,0 +1,43 @@
+/* Bring-up shield: runs on XIAO + carrier alone. The expander is NOT declared
+ * as a device, so a missing key board cannot disturb the boot. */
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &test_layout;
+    };
+
+    test_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        rows = <1>;
+        columns = <1>;
+        map = <RC(0,0)>;
+    };
+
+    test_layout: physical_layout_0 {
+        compatible = "zmk,physical-layout";
+        display-name = "myfish test";
+        transform = <&test_transform>;
+        kscan = <&kscan0>;
+    };
+
+    kscan0: kscan_0 {
+        compatible = "zmk,kscan-mock";
+        rows = <0>;
+        columns = <0>;
+        events = <0>;
+    };
+
+    zephyr,user {
+        ioex-int-gpios = <&xiao_d 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+};
+
+&adc {
+    status = "okay";
+};
+
+&xiao_i2c {
+    status = "okay";
+};

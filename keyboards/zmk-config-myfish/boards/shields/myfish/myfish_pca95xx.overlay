@@ -1,0 +1,40 @@
+/* Add-on for myfish_right: the former key scan, Zephyr's nxp,pca95xx with ZMK's
+ * zmk,kscan-gpio-direct.  Fallback until zmk,kscan-tca9555 has proven itself. */
+/delete-node/ &kscan0;
+
+/ {
+    chosen {
+        zmk,kscan = &kscan_direct;
+    };
+
+    /* One key per expander pin, to GND. The TCA9555 has fixed 100k pull-ups:
+     * do not add GPIO_PULL_UP here. */
+    kscan_direct: kscan_0 {
+        compatible = "zmk,kscan-gpio-direct";
+        input-gpios
+            = <&ioex 0 GPIO_ACTIVE_LOW>,  <&ioex 1 GPIO_ACTIVE_LOW>
+            , <&ioex 2 GPIO_ACTIVE_LOW>,  <&ioex 3 GPIO_ACTIVE_LOW>
+            , <&ioex 4 GPIO_ACTIVE_LOW>,  <&ioex 5 GPIO_ACTIVE_LOW>
+            , <&ioex 6 GPIO_ACTIVE_LOW>,  <&ioex 7 GPIO_ACTIVE_LOW>
+            , <&ioex 8 GPIO_ACTIVE_LOW>,  <&ioex 9 GPIO_ACTIVE_LOW>
+            , <&ioex 10 GPIO_ACTIVE_LOW>, <&ioex 11 GPIO_ACTIVE_LOW>
+            , <&ioex 12 GPIO_ACTIVE_LOW>, <&ioex 13 GPIO_ACTIVE_LOW>
+            , <&ioex 14 GPIO_ACTIVE_LOW>, <&ioex 15 GPIO_ACTIVE_LOW>
+            ;
+    };
+};
+
+&myfish_layout {
+    kscan = <&kscan_direct>;
+};
+
+&xiao_i2c {
+    ioex: gpio@20 {
+        compatible = "nxp,pca95xx";
+        reg = <0x20>;
+        gpio-controller;
+        #gpio-cells = <2>;
+        ngpios = <16>;
+        interrupt-gpios = <&xiao_d 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+};

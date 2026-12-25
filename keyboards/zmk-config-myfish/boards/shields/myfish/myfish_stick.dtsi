@@ -1,0 +1,38 @@
+/* PS Vita 2000 stick on carrier J2: VSTICK = D3, D1 (AIN1), D2 (AIN4).
+ * The nets are called X = D1 / Y = D2, but D1 follows up-down and D2
+ * left-right.  mv-* measured on 2026-12-25 (right hand); they apply until the
+ * first &stick_cal.  The output settles in under 50 us
+ * (check with myfish_stick_measure). */
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+&adc {
+    status = "okay";
+};
+
+/ {
+    stick: analog_input_0 {
+        compatible = "zmk,analog-input";
+        power-gpios = <&xiao_d 3 GPIO_ACTIVE_HIGH>;
+        power-on-delay-us = <200>;
+
+        x-axis {
+            io-channels = <&adc 4>;
+            input-code = <INPUT_REL_X>;
+            mv-min = <790>;
+            mv-mid = <1609>;
+            mv-max = <2483>;
+        };
+        y-axis {
+            io-channels = <&adc 1>;
+            input-code = <INPUT_REL_Y>;
+            mv-min = <474>;
+            mv-mid = <1436>;
+            mv-max = <2396>;
+        };
+    };
+
+    stick_listener: stick_listener {
+        compatible = "zmk,input-listener";
+        device = <&stick>;
+    };
+};

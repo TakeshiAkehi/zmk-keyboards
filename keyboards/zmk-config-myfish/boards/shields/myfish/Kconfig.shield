@@ -1,0 +1,11 @@
+config SHIELD_MYFISH_RIGHT
+    def_bool $(shields_list_contains,myfish_right)
+
+config SHIELD_MYFISH_TEST
+    def_bool $(shields_list_contains,myfish_test)
+
+config SHIELD_MYFISH_STICK
+    def_bool $(shields_list_contains,myfish_stick)
+
+config SHIELD_MYFISH_PCA95XX
+    def_bool $(shields_list_contains,myfish_pca95xx)

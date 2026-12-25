@@ -1,0 +1,6 @@
+config MYFISH_I2C_SCAN
+	bool "Bring-up: periodically scan xiao_i2c and log the addresses found"
+	depends on I2C && LOG
+	help
+	  Logs every device that ACKs, and the input ports of the TCA9555
+	  (0x20) when it is present. Test firmware only.

@@ -1,0 +1,41 @@
+# myfish right hand (PCB v3), standalone keyboard (no split).
+# Always build with the stick driver and the key scan driver:
+#   ./build.sh keyboards/zmk-config-myfish/build.yaml -p \
+#     --extra "$PWD/zmk_modules/zmk-analog-input-driver" --extra "$PWD/zmk_modules/zmk-kscan-tca9555"
+---
+include:
+  - board: xiao_ble//zmk
+    shield: settings_reset
+  # keys (TCA9555) + stick
+  - board: xiao_ble//zmk
+    shield: myfish_right
+  # the same with the USB log (driver messages, stack usage)
+  - board: xiao_ble//zmk
+    shield: myfish_right
+    artifact-name: myfish_right_log
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ANALOG_INPUT_LOG_LEVEL_DBG=y -DCONFIG_THREAD_ANALYZER=y -DCONFIG_THREAD_ANALYZER_AUTO=y -DCONFIG_THREAD_ANALYZER_AUTO_INTERVAL=20 -DCONFIG_THREAD_NAME=y
+  # deep sleep after 30 s (battery only), to test waking up by key
+  - board: xiao_ble//zmk
+    shield: myfish_right
+    artifact-name: myfish_right_sleep
+    cmake-args: -DCONFIG_ZMK_SLEEP=y -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=30000
+  # former key scan (pca95xx + kscan-gpio-direct), in case the new one fails
+  - board: xiao_ble//zmk
+    shield: myfish_right myfish_pca95xx
+    artifact-name: myfish_right_pca95xx
+  # bring-up without the stick: pin check + I2C scan on the USB log
+  - board: xiao_ble//zmk
+    shield: myfish_test
+    snippet: zmk-usb-logging
+  # stick connected: log settling time, wiring and rest position (driver's measuring mode)
+  - board: xiao_ble//zmk
+    shield: myfish_test myfish_stick
+    artifact-name: myfish_stick_measure
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ANALOG_INPUT_MEASURE=y
+  # stick connected: stick = mouse (open inputs would move the cursor)
+  - board: xiao_ble//zmk
+    shield: myfish_test myfish_stick
+    artifact-name: myfish_stick_mouse
+    snippet: zmk-usb-logging

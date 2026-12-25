@@ -1,0 +1,13 @@
+if SHIELD_MYFISH_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "myfish R"
+
+endif
+
+if SHIELD_MYFISH_TEST
+
+config ZMK_KEYBOARD_NAME
+    default "myfish test"
+
+endif

@@ -1,0 +1,49 @@
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+#include "myfish_stick.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &myfish_layout;
+    };
+
+    /* Column = TCA9555 port number (P00-P07 = 0-7, P10-P17 = 8-15).
+     * K numbers run down the columns, starting at the inner column:
+     *        K00 K02 K05 K10
+     *        K01 K03 K06 K09 K12 K13
+     *            K04 K07 K08 K11
+     *    T0  T1
+     * Port table: ASSIGN in fish/tools/pcb_v3_sch.py. */
+    myfish_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        rows = <1>;
+        columns = <16>;
+        map = <
+            RC(0,7)  RC(0,3)  RC(0,9)  RC(0,12)
+            RC(0,6)  RC(0,4)  RC(0,8)  RC(0,11) RC(0,13) RC(0,15)
+                     RC(0,5)  RC(0,2)  RC(0,10) RC(0,14)
+            RC(0,0)  RC(0,1)
+        >;
+    };
+
+    myfish_layout: physical_layout_0 {
+        compatible = "zmk,physical-layout";
+        display-name = "myfish right";
+        transform = <&myfish_transform>;
+        kscan = <&kscan0>;
+    };
+};
+
+/* One key per expander pin, to GND.  Driver: zmk_modules/zmk-kscan-tca9555. */
+&xiao_i2c {
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_FAST>;
+
+    kscan0: kscan@20 {
+        compatible = "zmk,kscan-tca9555";
+        reg = <0x20>;
+        interrupt-gpios = <&xiao_d 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        wakeup-source;
+    };
+};

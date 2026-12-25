@@ -1,0 +1,2 @@
+/* Add-on for myfish_test: the stick on carrier J2. */
+#include "myfish_stick.dtsi"

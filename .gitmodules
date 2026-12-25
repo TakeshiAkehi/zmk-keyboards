@@ -19,3 +19,9 @@
 [submodule "keyboards/zmk-config-genfish"]
 	path = keyboards/zmk-config-genfish
 	url = git@github.com:TakeshiAkehi/zmk-config-genfish.git
+[submodule "zmk_modules/zmk-analog-input-driver"]
+	path = zmk_modules/zmk-analog-input-driver
+	url = git@github.com:TakeshiAkehi/zmk-analog-input-driver.git
+[submodule "zmk_modules/zmk-kscan-tca9555"]
+	path = zmk_modules/zmk-kscan-tca9555
+	url = git@github.com:TakeshiAkehi/zmk-kscan-tca9555.git
