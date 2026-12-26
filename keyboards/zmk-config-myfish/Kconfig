@@ -4,3 +4,9 @@ config MYFISH_I2C_SCAN
 	help
 	  Logs every device that ACKs, and the input ports of the TCA9555
 	  (0x20) when it is present. Test firmware only.
+
+config MYFISH_BOOTLOADER_1200
+	bool "Test firmware: opening the log port at 1200 baud starts the bootloader"
+	depends on ZMK_USB_LOGGING && !MYFISH_I2C_SCAN
+	help
+	  MYFISH_I2C_SCAN does this as well.

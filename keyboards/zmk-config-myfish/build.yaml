@@ -14,7 +14,7 @@ include:
     shield: myfish_right
     artifact-name: myfish_right_log
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_LOW_POWER_ANALOG_INPUT_LOG_LEVEL_DBG=y -DCONFIG_THREAD_ANALYZER=y -DCONFIG_THREAD_ANALYZER_AUTO=y -DCONFIG_THREAD_ANALYZER_AUTO_INTERVAL=20 -DCONFIG_THREAD_NAME=y
+    cmake-args: -DCONFIG_MYFISH_BOOTLOADER_1200=y -DCONFIG_LOW_POWER_ANALOG_INPUT_LOG_LEVEL_DBG=y -DCONFIG_THREAD_ANALYZER=y -DCONFIG_THREAD_ANALYZER_AUTO=y -DCONFIG_THREAD_ANALYZER_AUTO_INTERVAL=20 -DCONFIG_THREAD_NAME=y
   # deep sleep after 30 s (battery only), to test waking up by key
   - board: xiao_ble//zmk
     shield: myfish_right
@@ -39,3 +39,10 @@ include:
     shield: myfish_test myfish_stick
     artifact-name: myfish_stick_mouse
     snippet: zmk-usb-logging
+  # stick connected: record the voltage after power on and off, again and again
+  # (evaluate the log with zmk-low-power-analog-input/tools/waveform.py)
+  - board: xiao_ble//zmk
+    shield: myfish_test myfish_stick
+    artifact-name: myfish_stick_waveform
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_LOW_POWER_ANALOG_INPUT_WAVEFORM=y -DCONFIG_TIMING_FUNCTIONS=y -DCONFIG_CORTEX_M_DWT=n -DCONFIG_MYFISH_I2C_SCAN=n -DCONFIG_MYFISH_BOOTLOADER_1200=y -DCONFIG_ZMK_LOW_PRIORITY_THREAD_STACK_SIZE=2048

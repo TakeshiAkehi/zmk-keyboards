@@ -1,4 +1,5 @@
-if(CONFIG_MYFISH_I2C_SCAN)
+if(CONFIG_MYFISH_I2C_SCAN OR CONFIG_MYFISH_BOOTLOADER_1200)
   zephyr_library()
-  zephyr_library_sources(src/i2c_scan.c)
+  zephyr_library_sources_ifdef(CONFIG_MYFISH_I2C_SCAN src/i2c_scan.c)
+  zephyr_library_sources_ifdef(CONFIG_MYFISH_BOOTLOADER_1200 src/bootloader_1200.c)
 endif()
