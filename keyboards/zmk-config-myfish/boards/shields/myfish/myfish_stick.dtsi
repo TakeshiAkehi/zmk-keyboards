@@ -15,6 +15,7 @@
         compatible = "zmk-unofficial,low-power-analog-input";
         power-gpios = <&xiao_d 3 GPIO_ACTIVE_HIGH>;
         power-on-delay-us = <30>;
+        mv-deadzone = <130>; /* rests up to 123 mV off the calibrated centre */
 
         x-axis {
             io-channels = <&adc 4>;
