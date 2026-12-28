@@ -25,3 +25,6 @@
 [submodule "zmk_modules/zmk-kscan-tca9555"]
 	path = zmk_modules/zmk-kscan-tca9555
 	url = git@github.com:TakeshiAkehi/zmk-kscan-tca9555.git
+[submodule "keyboards/zmk-config-fish-mod"]
+	path = keyboards/zmk-config-fish-mod
+	url = git@github.com:TakeshiAkehi/zmk-config-fish-mod.git
