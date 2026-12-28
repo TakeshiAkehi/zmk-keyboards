@@ -1,8 +1,9 @@
 /* PS Vita 2000 stick on carrier J2: VSTICK = D3, D1 (AIN1), D2 (AIN4).
  * The nets are called X = D1 / Y = D2, but D1 follows up-down and D2
  * left-right.  mv-* measured on 2026-12-25 (right hand); they apply until the
- * first &stick_cal.  The output settles in under 50 us
- * (check with myfish_stick_measure). */
+ * first &stick_cal.  power-on-delay-us is provisional, not tried on hardware:
+ * 99 % of the voltage is there after 0.2 us, readings in the first 100 us are
+ * up to 20 mV low (recorded with myfish_stick_waveform). */
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 
 &adc {
@@ -13,7 +14,7 @@
     stick: analog_input_0 {
         compatible = "zmk-unofficial,low-power-analog-input";
         power-gpios = <&xiao_d 3 GPIO_ACTIVE_HIGH>;
-        power-on-delay-us = <200>;
+        power-on-delay-us = <30>;
 
         x-axis {
             io-channels = <&adc 4>;
